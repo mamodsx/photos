@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>MA Mods | Photo Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg:#080808;
+  --surface:#111;
+  --border:#1e1e1e;
+  --text:#f0f0f0;
+  --muted:#555;
+  --g:#1AA253;
+
+  /* per-section accents */
+  --anime-c:#9b5de5;
+  --anime-g:linear-gradient(135deg,#9b5de5,#f15bb5);
+  --knights-c:#e8a020;
+  --knights-g:linear-gradient(135deg,#e8a020,#ff6b35);
+  --cars-c:#00c2ff;
+  --cars-g:linear-gradient(135deg,#00c2ff,#0066ff);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;}
+
+/* ─── TOP HEADER ─── */
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;
+  background:rgba(8,8,8,0.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.logo{font-size:1rem;font-weight:800;background:linear-gradient(135deg,#fff 30%,var(--g) 100%);background-clip:text;-webkit-background-clip:text;color:transparent;}
+.logo span{background:var(--anime-g);background-clip:text;-webkit-background-clip:text;}
+
+/* ─── SECTION TABS ─── */
+.tabs{display:flex;gap:8px;}
+.tab-btn{
+  display:flex;align-items:center;gap:7px;
+  padding:7px 16px;border-radius:40px;border:1px solid var(--border);
+  background:transparent;color:var(--muted);font-family:'Inter',sans-serif;
+  font-size:0.72rem;font-weight:600;cursor:pointer;
+  transition:all 0.22s;white-space:nowrap;
+}
+.tab-btn .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;opacity:.5;transition:opacity .22s;}
+.tab-btn.active-anime,.tab-btn:hover.t-anime{border-color:var(--anime-c);color:#c78fff;background:rgba(155,93,229,.1);}
+.tab-btn.active-anime .dot,.tab-btn:hover.t-anime .dot{background:var(--anime-c);opacity:1;}
+.tab-btn.active-knights,.tab-btn:hover.t-knights{border-color:var(--knights-c);color:#ffc464;background:rgba(232,160,32,.1);}
+.tab-btn.active-knights .dot,.tab-btn:hover.t-knights .dot{background:var(--knights-c);opacity:1;}
+.tab-btn.active-cars,.tab-btn:hover.t-cars{border-color:var(--cars-c);color:#6cdeff;background:rgba(0,194,255,.1);}
+.tab-btn.active-cars .dot,.tab-btn:hover.t-cars .dot{background:var(--cars-c);opacity:1;}
+
+/* ─── SECTION ─── */
+.section{
+  display:none;flex-direction:column;
+  min-height:100vh;padding-top:72px;
+}
+.section.active{display:flex;}
+
+/* ─── SECTION HERO ─── */
+.section-hero{
+  display:flex;flex-direction:column;align-items:center;
+  padding:44px 20px 32px;
+  position:relative;overflow:hidden;
+}
+.section-hero::before{
+  content:'';position:absolute;inset:0;
+  opacity:.12;background-size:cover;background-position:center;
+  filter:blur(60px) saturate(1.4);
+  pointer-events:none;
+}
+.s-anime .section-hero::before{background:radial-gradient(circle at 50% 50%,#9b5de5 0%,transparent 70%);}
+.s-knights .section-hero::before{background:radial-gradient(circle at 50% 50%,#e8a020 0%,transparent 70%);}
+.s-cars .section-hero::before{background:radial-gradient(circle at 50% 50%,#00c2ff 0%,transparent 70%);}
+
+/* circular avatar */
+.hero-circle{
+  width:clamp(110px,18vw,150px);
+  height:clamp(110px,18vw,150px);
+  border-radius:50%;
+  object-fit:cover;
+  display:block;
+  position:relative;z-index:1;
+  box-shadow:0 0 0 3px rgba(255,255,255,.06),0 16px 48px rgba(0,0,0,.7);
+}
+.s-anime .hero-circle{box-shadow:0 0 0 3px rgba(155,93,229,.4),0 16px 48px rgba(0,0,0,.7),0 0 30px rgba(155,93,229,.25);}
+.s-knights .hero-circle{box-shadow:0 0 0 3px rgba(232,160,32,.4),0 16px 48px rgba(0,0,0,.7),0 0 30px rgba(232,160,32,.25);}
+.s-cars .hero-circle{box-shadow:0 0 0 3px rgba(0,194,255,.4),0 16px 48px rgba(0,0,0,.7),0 0 30px rgba(0,194,255,.25);}
+
+.hero-label{
+  margin-top:20px;
+  font-size:1.9rem;font-weight:800;letter-spacing:-0.5px;
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+  position:relative;z-index:1;
+}
+.s-anime .hero-label{background-image:var(--anime-g);}
+.s-knights .hero-label{background-image:var(--knights-g);}
+.s-cars .hero-label{background-image:var(--cars-g);}
+
+.hero-sub{margin-top:6px;font-size:.75rem;color:var(--muted);letter-spacing:.5px;position:relative;z-index:1;}
+.hero-badge{
+  margin-top:14px;
+  font-size:.68rem;font-weight:600;padding:5px 16px;border-radius:40px;
+  border:1px solid;position:relative;z-index:1;
+}
+.s-anime .hero-badge{color:#c78fff;border-color:rgba(155,93,229,.35);background:rgba(155,93,229,.08);}
+.s-knights .hero-badge{color:#ffc464;border-color:rgba(232,160,32,.35);background:rgba(232,160,32,.08);}
+.s-cars .hero-badge{color:#6cdeff;border-color:rgba(0,194,255,.35);background:rgba(0,194,255,.08);}
+
+/* ─── DIVIDER ─── */
+.section-divider{
+  height:1px;margin:0 24px;
+  opacity:.3;
+}
+.s-anime .section-divider{background:var(--anime-g);}
+.s-knights .section-divider{background:var(--knights-g);}
+.s-cars .section-divider{background:var(--cars-g);}
+
+/* ─── GALLERY STRIP ─── */
+.gallery-wrapper{
+  flex:1;display:flex;flex-direction:column;
+  position:relative;
+}
+.hint{
+  text-align:center;padding:10px 0 6px;
+  font-size:.62rem;color:var(--muted);letter-spacing:.7px;text-transform:uppercase;
+}
+.strip-container{flex:1;display:flex;align-items:center;position:relative;overflow:hidden;min-height:clamp(380px,65vh,520px);}
+.strip{
+  display:flex;align-items:center;gap:18px;
+  padding:0 5vw;
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;cursor:grab;
+  height:100%;width:100%;
+}
+.strip::-webkit-scrollbar{display:none;}
+.strip:active{cursor:grabbing;}
+
+/* cards */
+.card{
+  flex-shrink:0;scroll-snap-align:center;position:relative;
+  width:clamp(160px,26vh,248px);
+  height:clamp(310px,60vh,480px);
+  border-radius:18px;overflow:hidden;
+  background:var(--surface);
+  box-shadow:0 10px 28px rgba(0,0,0,.55);
+  transition:transform .25s,opacity .45s ease;
+  opacity:0;transform:translateY(18px) scale(.98);
+}
+.card.show{opacity:1;transform:translateY(0) scale(1);}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;pointer-events:none;}
+.card:hover img{transform:scale(1.05);}
+.index-badge{
+  position:absolute;top:10px;left:10px;
+  background:rgba(0,0,0,.62);backdrop-filter:blur(6px);
+  font-size:.65rem;font-weight:600;padding:3px 9px;border-radius:30px;
+  color:#ddd;z-index:2;font-family:monospace;
+}
+
+/* overlay */
+.overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.2) 45%,transparent 72%);
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px;
+  opacity:0;transition:opacity .26s;pointer-events:none;
+}
+.card:hover .overlay,.card.touched .overlay{opacity:1;pointer-events:auto;}
+@media(max-width:700px){.overlay{opacity:.88;}}
+
+.dl-button{
+  display:inline-flex;align-items:center;gap:7px;
+  color:white;font-size:.68rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:1px;
+  padding:8px 18px;border-radius:40px;
+  text-decoration:none;
+  box-shadow:0 4px 12px rgba(0,0,0,.4);
+  transform:translateY(8px);transition:transform .2s,opacity .2s;
+}
+.s-anime .dl-button{background:var(--anime-c);}
+.s-knights .dl-button{background:var(--knights-c);}
+.s-cars .dl-button{background:var(--cars-c);}
+.card:hover .dl-button,.card.touched .dl-button{transform:translateY(0);}
+@media(max-width:700px){.dl-button{transform:translateY(0);padding:7px 16px;}}
+
+/* nav arrows */
+.nav-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:36px;height:36px;
+  background:rgba(14,14,14,.85);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.1);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#aaa;cursor:pointer;z-index:20;font-size:.8rem;
+  transition:all .2s;
+}
+.s-anime .nav-arrow:hover{background:var(--anime-c);color:white;border-color:var(--anime-c);}
+.s-knights .nav-arrow:hover{background:var(--knights-c);color:white;border-color:var(--knights-c);}
+.s-cars .nav-arrow:hover{background:var(--cars-c);color:white;border-color:var(--cars-c);}
+.arrow-left{left:10px;}.arrow-right{right:10px;}
+@media(max-width:680px){.nav-arrow{display:none;}}
+
+/* progress */
+.progress-wrapper{height:2px;background:rgba(255,255,255,.06);}
+.progress-fill{height:100%;width:0%;transition:width .08s linear;}
+.s-anime .progress-fill{background:var(--anime-g);}
+.s-knights .progress-fill{background:var(--knights-g);}
+.s-cars .progress-fill{background:var(--cars-g);}
+
+/* ─── FOOTER ─── */
+.site-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;
+  border-top:1px solid var(--border);
+  background:rgba(8,8,8,.9);
+  font-size:.68rem;
+}
+.footer-left{color:var(--muted);}
+.footer-left b{color:#ccc;font-weight:500;}
+.social-links{display:flex;gap:18px;}
+.social-links a{text-decoration:none;color:var(--muted);transition:color .2s;font-size:.65rem;}
+.social-links a:hover{color:var(--g);}
+
+/* ─── LIGHTBOX ─── */
+.lightbox{
+  position:fixed;inset:0;background:rgba(0,0,0,.97);
+  backdrop-filter:blur(24px);
+  display:flex;align-items:center;justify-content:center;
+  z-index:10000;opacity:0;visibility:hidden;transition:opacity .25s;
+}
+.lightbox.open{opacity:1;visibility:visible;}
+.lightbox-image{
+  max-width:93vw;max-height:91vh;object-fit:contain;
+  border-radius:16px;transform:scale(.94);transition:transform .3s;
+}
+.lightbox.open .lightbox-image{transform:scale(1);}
+.lb-close{
+  position:absolute;top:18px;right:22px;
+  width:40px;height:40px;background:rgba(30,30,30,.8);
+  border:none;border-radius:50%;color:white;font-size:20px;cursor:pointer;
+}
+.lb-close:hover{background:var(--g);}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">MA<span>Mods</span> · Gallery</div>
+  <div class="tabs">
+    <button class="tab-btn t-anime active-anime" data-section="anime">
+      <span class="dot" style="background:var(--anime-c)"></span>Anime
+    </button>
+    <button class="tab-btn t-knights" data-section="knights">
+      <span class="dot" style="background:var(--knights-c)"></span>Knights
+    </button>
+    <button class="tab-btn t-cars" data-section="cars">
+      <span class="dot" style="background:var(--cars-c)"></span>Cars
+    </button>
+  </div>
+</header>
+
+<!-- ══════════ ANIME SECTION ══════════ -->
+<section class="section s-anime active" id="sec-anime">
+  <div class="section-hero">
+    <img class="hero-circle" src="anime_image.png" alt="Anime"
+         onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22150%22><rect width=%22150%22 height=%22150%22 fill=%22%239b5de5%22/><text x=%2275%22 y=%2285%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22>✨</text></svg>'">
+    <div class="hero-label">Anime</div>
+    <div class="hero-sub">Collected artworks & screenshots</div>
+    <div class="hero-badge">47 Photos</div>
+  </div>
+  <div class="section-divider"></div>
+  <div class="gallery-wrapper">
+    <div class="hint">↞ swipe or drag to explore ↠</div>
+    <div class="strip-container">
+      <button class="nav-arrow arrow-left" data-dir="-1">◀</button>
+      <div class="strip" id="strip-anime"></div>
+      <button class="nav-arrow arrow-right" data-dir="1">▶</button>
+    </div>
+    <div class="progress-wrapper"><div class="progress-fill" id="prog-anime"></div></div>
+  </div>
+</section>
+
+<!-- ══════════ KNIGHTS SECTION ══════════ -->
+<section class="section s-knights" id="sec-knights">
+  <div class="section-hero">
+    <img class="hero-circle" src="knight_image.png" alt="Knights"
+         onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22150%22><rect width=%22150%22 height=%22150%22 fill=%22%23e8a020%22/><text x=%2275%22 y=%2285%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22>⚔️</text></svg>'">
+    <div class="hero-label">Knights</div>
+    <div class="hero-sub">Warriors, armor & epic scenes</div>
+    <div class="hero-badge">32 Photos</div>
+  </div>
+  <div class="section-divider"></div>
+  <div class="gallery-wrapper">
+    <div class="hint">↞ swipe or drag to explore ↠</div>
+    <div class="strip-container">
+      <button class="nav-arrow arrow-left" data-dir="-1">◀</button>
+      <div class="strip" id="strip-knights"></div>
+      <button class="nav-arrow arrow-right" data-dir="1">▶</button>
+    </div>
+    <div class="progress-wrapper"><div class="progress-fill" id="prog-knights"></div></div>
+  </div>
+</section>
+
+<!-- ══════════ CARS SECTION ══════════ -->
+<section class="section s-cars" id="sec-cars">
+  <div class="section-hero">
+    <img class="hero-circle" src="cars_image.png" alt="Cars"
+         onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22150%22><rect width=%22150%22 height=%22150%22 fill=%22%2300c2ff%22/><text x=%2275%22 y=%2285%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22>🚗</text></svg>'">
+    <div class="hero-label">Cars</div>
+    <div class="hero-sub">Speed, style & machines</div>
+    <div class="hero-badge">10 Photos</div>
+  </div>
+  <div class="section-divider"></div>
+  <div class="gallery-wrapper">
+    <div class="hint">↞ swipe or drag to explore ↠</div>
+    <div class="strip-container">
+      <button class="nav-arrow arrow-left" data-dir="-1">◀</button>
+      <div class="strip" id="strip-cars"></div>
+      <button class="nav-arrow arrow-right" data-dir="1">▶</button>
+    </div>
+    <div class="progress-wrapper"><div class="progress-fill" id="prog-cars"></div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-left">Developed by <b>Mohamed Ashraf</b></div>
+  <div class="social-links">
+    <a href="https://github.com/mamodsx" target="_blank">GitHub</a>
+    <a href="https://t.me/h_moh_za" target="_blank">Telegram</a>
+    <a href="https://instagram.com/mhamedashrf.0" target="_blank">Instagram</a>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbCloseBtn">✕</button>
+  <img class="lightbox-image" id="lightboxImg" alt="">
+</div>
+
+<script>
+/* ─── DATA ─── */
+const SECTIONS = [
+  {
+    id:'anime', count:47,
+    prefix:'anime', ext:'png',
+    stripId:'strip-anime', progId:'prog-anime'
+  },
+  {
+    id:'knights', count:32,
+    prefix:'fares', ext:'png',
+    stripId:'strip-knights', progId:'prog-knights'
+  },
+  {
+    id:'cars', count:10,
+    prefix:'cars', ext:'png',
+    stripId:'strip-cars', progId:'prog-cars'
+  }
+];
+
+/* ─── BUILD CARDS ─── */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+
+function openLightbox(src){ lightboxImg.src=src; lightbox.classList.add('open'); }
+function closeLightbox(){ lightbox.classList.remove('open'); }
+document.getElementById('lbCloseBtn').onclick = closeLightbox;
+lightbox.addEventListener('click', e => { if(e.target===lightbox) closeLightbox(); });
+
+function buildStrip(sec){
+  const strip = document.getElementById(sec.stripId);
+  for(let i=1; i<=sec.count; i++){
+    const src = `${sec.prefix}${i}.${sec.ext}`;
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.transitionDelay = `${Math.min(i*6,160)}ms`;
+    card.innerHTML = `
+      <div class="index-badge">${String(i).padStart(2,'0')}</div>
+      <img src="${src}" alt="Photo ${i}" loading="lazy" draggable="false"
+           onerror="this.style.opacity='.4';this.style.filter='grayscale(.4)';">
+      <div class="overlay">
+        <a class="dl-button" href="${src}" download="${src}">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download
+        </a>
+      </div>
+    `;
+    // long-press / dblclick → lightbox
+    let timer;
+    card.addEventListener('touchstart', () => { timer=setTimeout(()=>openLightbox(src),500); },{passive:true});
+    card.addEventListener('touchend',   () => clearTimeout(timer));
+    card.addEventListener('touchmove',  () => clearTimeout(timer));
+    card.addEventListener('mousedown',  () => { timer=setTimeout(()=>openLightbox(src),500); });
+    card.addEventListener('mouseup',    () => clearTimeout(timer));
+    card.addEventListener('mouseleave', () => clearTimeout(timer));
+    card.addEventListener('dblclick',   () => openLightbox(src));
+    strip.appendChild(card);
+  }
+  // intersection observer for entrance animation
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); obs.unobserve(e.target); } });
+  },{root:strip,threshold:.1});
+  strip.querySelectorAll('.card').forEach(c=>obs.observe(c));
+}
+
+/* ─── TABS ─── */
+function activateSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+
+  document.querySelectorAll('.tab-btn').forEach(b=>{
+    b.className = b.className.replace(/active-\w+/,'').trim();
+    if(b.dataset.section===id) b.classList.add('active-'+id);
+  });
+  // reset scroll
+  const sec = SECTIONS.find(s=>s.id===id);
+  if(sec){
+    const strip = document.getElementById(sec.stripId);
+    strip.scrollLeft=0;
+    updateProgress(sec);
+  }
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>activateSection(btn.dataset.section));
+});
+
+/* ─── PROGRESS + DRAG + ARROWS ─── */
+function updateProgress(sec){
+  const strip = document.getElementById(sec.stripId);
+  const fill  = document.getElementById(sec.progId);
+  const max   = strip.scrollWidth - strip.clientWidth;
+  fill.style.width = max ? (strip.scrollLeft/max*100)+'%' : '0%';
+}
+
+SECTIONS.forEach(sec=>{
+  buildStrip(sec);
+
+  const strip = document.getElementById(sec.stripId);
+  strip.addEventListener('scroll',()=>updateProgress(sec),{passive:true});
+  window.addEventListener('resize',()=>updateProgress(sec));
+  setTimeout(()=>updateProgress(sec),200);
+
+  // drag
+  let dragging=false, startX, startLeft;
+  strip.addEventListener('mousedown',e=>{
+    if(e.button!==0) return;
+    dragging=true; startX=e.pageX-strip.offsetLeft; startLeft=strip.scrollLeft;
+    strip.style.cursor='grabbing'; e.preventDefault();
+  });
+  window.addEventListener('mousemove',e=>{ if(dragging) strip.scrollLeft=startLeft-((e.pageX-strip.offsetLeft)-startX)*1.2; });
+  window.addEventListener('mouseup',()=>{ dragging=false; strip.style.cursor='grab'; });
+  strip.style.cursor='grab';
+
+  // arrows
+  const container = strip.closest('.strip-container');
+  container.querySelector('.arrow-left').addEventListener('click',()=>strip.scrollBy({left:-300,behavior:'smooth'}));
+  container.querySelector('.arrow-right').addEventListener('click',()=>strip.scrollBy({left:300,behavior:'smooth'}));
+});
+
+/* ─── KEYBOARD ─── */
+window.addEventListener('keydown',e=>{
+  const activeSec = SECTIONS.find(s=>document.getElementById('sec-'+s.id).classList.contains('active'));
+  if(!activeSec) return;
+  const strip = document.getElementById(activeSec.stripId);
+  if(e.key==='ArrowLeft') strip.scrollBy({left:-280,behavior:'smooth'});
+  if(e.key==='ArrowRight') strip.scrollBy({left:280,behavior:'smooth'});
+  if(e.key==='Escape' && lightbox.classList.contains('open')) closeLightbox();
+});
+</script>
+</body>
+</html>
